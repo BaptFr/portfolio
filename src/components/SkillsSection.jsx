@@ -1,6 +1,13 @@
 import { useState, useEffect } from 'react';
 import styles from './SkillsSection.module.scss';
 
+// The card's light reflection follows the cursor
+const trackPointer = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
+};
+
 function SkillsSection () {
     const [cards, setCards] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -38,7 +45,7 @@ function SkillsSection () {
     return cards.length > 0 ? (
         <div className={`${styles.skillsSection} d-flex flex-row all-center wrap gap-50  `}>
             {cards.map((card) => (
-                <div key={card.id} className='cardContainer blue-model box-shadow'>
+                <div key={card.id} className={`cardContainer ${styles.skillCard}`} onMouseMove={trackPointer}>
                     <div  className='card-title-container'>
                       <h3>{card.title}</h3>
                       <img src={card.image} alt={`sketch-${card.title}`}></img>

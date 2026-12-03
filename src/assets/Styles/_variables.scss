@@ -47,6 +47,7 @@
     --background-text-purple: linear-gradient(to top, rgba(91, 50, 202, 0.322), #7c59db, #ffffff, #ffffff); 
     --background-text-orange: linear-gradient(to top, rgb(255, 172, 76),  #ffe4bb, #ffffff); 
     --background-text-orange-big: linear-gradient(to top, rgb(255, 172, 76), #ffe4bb, #ffffff, #ffffff); 
+    --background-text-green: linear-gradient(to top, rgba(26, 145, 10, 0.55), #3ddc84, #ffffff, #ffffff);
     --opacity8: 0.8;
 }
 
@@ -68,43 +69,101 @@
 
 .gradient-title-purple {
     background:var(--background-text-purple);
+    background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    --title-glow: rgba(124, 89, 219, 0.45);
+    --title-gradient: var(--background-text-purple);
+    --title-accent: #7c59db;
 }
 .gradient-title-purple-center {
     background:var(--background-text-purple-center);
+    background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    --title-glow: rgba(131, 94, 233, 0.45);
+    --title-gradient: var(--background-text-purple-center);
+    --title-accent: #835ee9;
 }
 
 
 
 .gradient-title-blue {
     background:var(--background-text-blue);
+    background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    --title-glow: rgba(79, 149, 255, 0.4);
+    --title-gradient: var(--background-text-blue);
+    --title-accent: #4f95ff;
 }
 .gradient-title-blue-big {
     background:var(--background-text-blue-big);
+    background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    --title-glow: rgba(87, 154, 255, 0.4);
+    --title-gradient: var(--background-text-blue-big);
+    --title-accent: #579aff;
 }
 .gradient-title-blue-center {
     background:var(--background-text-blue-center);
+    background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    --title-glow: rgba(28, 127, 241, 0.45);
+    --title-gradient: var(--background-text-blue-center);
+    --title-accent: #1c7ff1;
 }
 
 
 .gradient-title-orange {
     background:var(--background-text-orange);
+    background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    --title-glow: rgba(255, 172, 76, 0.4);
+    --title-gradient: var(--background-text-orange);
+    --title-accent: #ffac4c;
 }
 
 .gradient-title-orange-big {
     background:var(--background-text-orange-big);
+    background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    --title-glow: rgba(255, 172, 76, 0.4);
+    --title-gradient: var(--background-text-orange-big);
+    --title-accent: #ffac4c;
 }
 
+
+.gradient-title-green {
+    background:var(--background-text-orange);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    --title-glow: rgba(76, 255, 151, 0.4);
+    --title-gradient: var(--background-text-orange);
+    --title-accent: #102122;
+}
+
+.gradient-title-green-big {
+    background:var(--background-text-orange-big);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    --title-glow: rgba(255, 172, 76, 0.4);
+    --title-gradient: var(--background-text-orange-big);
+    --title-accent: #ffac4c;
+}
+
+.gradient-title-green {
+    background:var(--background-text-green);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    --title-glow: rgba(61, 220, 132, 0.4);
+    --title-gradient: var(--background-text-green);
+    --title-accent: #3ddc84;
+}
