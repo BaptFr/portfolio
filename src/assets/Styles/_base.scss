@@ -29,18 +29,52 @@ h4 {
     line-height: 1.2em;
 }
 h1 {
-    margin: 50px 20px;
-    font-size: 6em;
+    margin: 50px 20px 40px;
+    // Fluid size: ~44px on mobile, up to ~80px on large screens
+    font-size: clamp(2.3em, 4.6vw, 4.2em);
     font-weight: 600;
-    @include mixin.md{
-        font-size: 5em;
+    letter-spacing: 0.1em;
+    line-height: 1.15em;
+    // Phones: smaller size and tracking so long titles never overflow the screen
+    @include mixin.xs {
+        margin: 36px 12px 28px;
+        font-size: clamp(1.35em, 7.4vw, 1.9em);
+        letter-spacing: 0.04em;
     }
-    @include mixin.sm{
-        font-size: 3.5em;
+    // Gradient titles (except the landing page hero titles): shine (in the title's own color) sweeping across the text + soft glow underneath.
+    // Colors come from each gradient-title-* class (--title-gradient, --title-accent, --title-glow).
+    &[class*='gradient-title'] {
+        filter: drop-shadow(0 0 16px var(--title-glow, transparent));
     }
-    @include mixin.xs{
-        font-size: 2.1em;
+    &[class*='gradient-title']:not([class*='landingTitle']) {
+        background:
+            linear-gradient(105deg, transparent 42%, var(--title-accent) 50%, transparent 58%) 150% 0 / 250% 100% no-repeat,
+            var(--title-gradient);
+        background-clip: text;
+        -webkit-background-clip: text;
+        animation: titleShine 7s ease-in-out infinite;
+        // Soft glow under the title (no line): gentle neon feel
+        &::after {
+            content: '';
+            display: block;
+            width: clamp(160px, 28vw, 420px);
+            height: 14px;
+            margin: 0.3em auto 0;
+            background: radial-gradient(ellipse at center, var(--title-accent) 0%, transparent 70%);
+            opacity: 0.55;
+            filter: blur(10px);
+            -webkit-text-fill-color: initial;
+        }
     }
+}
+
+@keyframes titleShine {
+    0%, 35%  { background-position: 150% 0, 0 0; }
+    75%, 100% { background-position: -50% 0, 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    h1[class*='gradient-title'] { animation: none !important; }
 }
 
 h2 {
@@ -106,6 +140,9 @@ img {
 
 .header-fixed{
     width: 75%;
+    @include mixin.sm-lt {
+        width: 92%;
+    }
     position: sticky;
     margin: auto;
     top: 0;

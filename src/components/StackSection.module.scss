@@ -6,7 +6,12 @@
 
 .stackCard{
     width:30%;
-    background-color: var(--grey3);
+    // Translucent glass background, like the Methods & Skills cards (purple tint for this section)
+    background:
+        radial-gradient(130% 70% at 50% 0%, rgba(121, 62, 216, 0.18), transparent 62%),
+        linear-gradient(180deg, rgba(22, 27, 46, 0.62), rgba(10, 12, 24, 0.74));
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
     @include mixin.lg-lt {
         width: 45%;
     }
@@ -21,15 +26,15 @@
     }
     &:hover{
         .stackTitle {
-            border-bottom: 2px solid var(--purple1);
-            background-color: var(--grey4);
+            h3 {
+                border-bottom-width: 2px;
+            }
         }
     }
     .stackTitle {
         height: 120px;
         width: 90%;
         border-radius: 20px 20px 0px 0px;
-        border-bottom: 1px solid var(--purple1);
         text-shadow: var(--text-shadow);
         @include mixin.lg-lt{
             padding: 5px;
@@ -40,6 +45,11 @@
         }
 
         h3{
+            // Purple line only as wide as the title text
+            width: fit-content;
+            max-width: 100%;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--purple1);
             font-size: 1.3em;
             line-height: 1.1em;
             @include mixin.lg-lt{

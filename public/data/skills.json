@@ -1,37 +1,51 @@
 [
     {
         "id": "1",
-        "name":"seo",
-        "title":"SEO & OPTIMISATION DES PERFORMANCES",
-        "image":"assets/images/cards/seo-logo.webp",
-        "text":" Maîtrise d'outils de débogage pour identifier et corriger efficacement les erreurs. Réalisation d’audits complets sur les performances, l’accessibilité, les bonnes pratiques et le SEO. Émission de rapports d’intervention détaillés pour documenter les actions entreprises et les résultats obtenus."
+        "name": "ia",
+        "title": "IA GÉNÉRATIVE & RAG",
+        "image": "assets/images/cards/ia-logo.webp",
+        "text": "Initié au fonctionnement de l'IA générative et à ses architectures, comme l'attestent les certifications de l'université Vanderbilt. Maîtrise des principaux patterns de prompt engineering et approfondissement des architectures RAG dans le cadre du programme d'IBM. Premières implémentations de systèmes RAG multimodaux et multi-agents, mais aussi des protocoles MCP, des embeddings et des bases de données vectorielles."
     },
     {
         "id": "2",
-        "name":"reponsive",
-        "title":"RESPONSIVE DESIGN & ACCESSIBILITÉ",
-        "image":"assets/images/cards/responsive-logo.webp",
-        "text":" Création d’interfaces adaptées à tous les appareils en respectant les principes de responsive design, garantissant une expérience utilisateur optimale. Respect des normes d’accessibilité (WCAG) pour garantir une navigation inclusive et optimisée pour tous les utilisateurs."
+        "name": "developpement",
+        "title": "DÉVELOPPEMENT WEB & PROGRAMMATION",
+        "image": "assets/images/cards/dev-logo.webp",
+        "text": "Pratique du développement web et de la programmation avant l'émergence de l'intelligence artificielle générative. Conception et réalisation d'applications web en écrivant et structurant le code manuellement. Ce portfolio en est un exemple concret. Cette expérience me permet aujourd'hui de superviser efficacement le code généré par l'IA, d'en évaluer la pertinence, d'identifier les erreurs et de garantir la qualité technique des développements."    
     },
     {
         "id": "3",
-        "name":"agile",
-        "title":"INITIÉ AUX METHODES AGILES",
-        "image":"assets/images/cards/agile-logo.webp",
-        "text":" Sprints, gestion des priorités via les méthodes Kanban ou Scrum, et collaboration active avec les parties prenantes pour livrer des projets de qualité dans les délais. Familié avec les outils de gestion de projet en lignes Trello et Notion."
+        "name": "agile",
+        "title": "MÉTHODES AGILES",
+        "image": "assets/images/cards/agile-logo.webp",
+        "text": "Gestion de projets en sprints, définition des priorités via les méthodes Kanban ou Scrum et collaboration active avec les parties prenantes, en présentiel comme à distance. Organisation du travail dans le but de livrer des projets de qualité dans les délais. Familiarité avec les outils de gestion de projet Jira, Notion et Trello."
     },
     {
         "id": "4",
-        "name":"greencode",
-        "title":"GREEN CODE",
-        "image":"assets/images/cards/greencode-logo.webp",
-        "text":"Je mets en place des pratiques d'optimisation de performances en utilisant des techniques comme le code splitting et le lazy loading, améliorer les temps de chargement des pages et minimiser la consommation des ressources serveur. En optimisant les images et en réduisant les requêtes réseau, je contribue à rendre les applications plus rapides et plus écologiques."
+        "name": "responsive",
+        "title": "RESPONSIVE DESIGN & ACCESSIBILITÉ",
+        "image": "assets/images/cards/responsive-logo.webp",
+        "text": "Création d'interfaces adaptées à tous les appareils en respectant les principes du responsive design, garantissant une expérience utilisateur optimale. Respect des normes d'accessibilité (WCAG) pour garantir une navigation inclusive et optimisée pour tous les utilisateurs."
     },
     {
         "id": "5",
-        "name":"ecom",
-        "title":"E-COMMERCE: MARKETPLACES & CMS",
-        "image":"assets/images/cards/ecom-logo.webp",
-        "text":" Expérience dans l'intégration, la personnalisation et la gestion de marketplaces (Etsy, eBay) et de CMS e-commerce (Shopify). Expertise dans la configuration et personnalisation de boutiques en ligne, l'optimisation des fiches produits, la gestion des flux de produits, ainsi que la gestion de la relation client pour améliorer les performances commerciales et l'expérience utilisateur."
+        "name": "greencode",
+        "title": "GREEN CODE",
+        "image": "assets/images/cards/greencode-logo.webp",
+        "text": "Mise en place de pratiques d'optimisation des performances à travers des techniques comme le code splitting et le lazy loading, afin d'améliorer les temps de chargement et de limiter la consommation des ressources serveur. Optimisation des images et réduction des requêtes réseau pour concevoir des applications plus rapides, plus légères et plus respectueuses de l'environnement."
+    },
+    {
+        "id": "6",
+        "name": "seo",
+        "title": "SEO & OPTIMISATION DES PERFORMANCES",
+        "image": "assets/images/cards/seo-logo.webp",
+        "text": "Maîtrise des outils de débogage pour identifier et corriger les erreurs. Réalisation d'audits complets portant sur les performances, l'accessibilité, les bonnes pratiques et le référencement SEO. Analyse des résultats et rédaction de rapports d'intervention détaillés."
+    },
+    {
+        "id": "7",
+        "name": "ecom",
+        "title": "E-COMMERCE : MARKETPLACES & CMS",
+        "image": "assets/images/cards/ecom-logo.webp",
+        "text": "Expertise terrain en grande distribution, de l'opérationnel au management : gestion des stocks, des flux, gestion d'équipes, pilotage des résultats financiers, élaboration et mise en place de stratégies commerciales. Cette expérience complète mes compétences en e-commerce : intégration et gestion de marketplaces (Etsy, eBay) et de CMS (Shopify), optimisation des fiches produits et automatisations."
     }
 ]

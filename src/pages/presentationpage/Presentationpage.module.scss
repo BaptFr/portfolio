@@ -1,245 +1,194 @@
-@use '../../assets/styles/mixins' as mixin;
+﻿@use '../../assets/styles/mixins' as mixin;
+
+// Default pointer everywhere on the page (never the text cursor); clickable elements keep the hand cursor
+.page {
+  cursor: default;
+  button,
+  [role='button'] {
+    cursor: pointer;
+  }
+}
 
 .introSection{
   @include mixin.md-lt{
     flex-direction: column;
-    h1{
-      @include mixin.xs {
-        font-size: 2em;
-      }
-    }
     p {
       font-size: 1.2em;
     }
   }
 
 }
-.softSkillsContainer {
-  margin: 100px -50px;
-  flex-direction: row;
-  background-color: var(--grey3);
-  box-shadow: var(--box-shadow-orange);
-  @include mixin.md-lt{
-    margin: 100px 20px;
-    border-radius: 20px;
-  }
-  ul{
-    @include mixin.md-lt{
-      gap:40px;
-    }
-  }
-  li {
-    width: 220px;
-    padding: 5px 0px;
-    border: none;
-    word-wrap: break-word;
-    text-align: center;
-    border-radius: 10px;
-    background: linear-gradient(45deg, #ff721b, #fa3952, #791ab1);
-    font-size: 1.2em;
-    line-height: 1.5;
-    font-weight: 600;
-    box-shadow: var(--box-shadow);
-    text-shadow: var(--text-shadow-t);
-    animation: fadeUp 5s infinite alternate;
-    @keyframes fadeUp {
-      0% {
-        opacity: 0;
-        transform: translateY(0px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0px);
-      }
-    }
-    &:nth-child(1) {
-      animation-delay: 0s;
-    }
-    &:nth-child(2) {
-      animation-delay: 1s;
-    }
-    &:nth-child(3) {
-      animation-delay: 2s;
-    }
-    &:nth-child(4) {
-      animation-delay: 3s;
-    }
-    &:nth-child(5) {
-      animation-delay: 4s;
-    }
-    @include mixin.lg-lt{
-      font-size: 1.1em;
-    }
-    @include mixin.md{
-      font-size: 1em;
-    }
-  }
-
-  .softSkillsGroupContainers{
-    @include mixin.md-lt{
-      flex-direction: column;
-      font-size:1.8em;
-      gap: 40px;
-      li{
-        width: 350px;
-      }
-    }
-    @include mixin.sm-lt{
-      font-size: 1em;
-      li{
-        width: 200px;
-      }
-    }
-
+// ---------- SOFT SKILLS: translucent cards, each with its own accent color (--accent) ----------
+.softSkills {
+  display: flex;
+  flex-wrap: nowrap; // the 5 cards fit on one line (they wrap below 992px)
+  justify-content: center;
+  gap: clamp(14px, 1.8vw, 28px);
+  width: min(1500px, 95%);
+  margin: 50px auto 110px;
+  padding: 0;
+  list-style: none;
+  @include mixin.md-lt {
+    flex-wrap: wrap;
+    gap: 20px;
   }
 }
 
+.skill {
+  --accent: #ff8a3d;
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  isolation: isolate;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 300px;
+  min-height: 270px;
+  padding: 34px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  text-align: center;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%),
+    rgba(255, 255, 255, 0.035);
+  border-radius: 22px;
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  opacity: 0;
+  animation: skillIn 0.7s ease forwards;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
 
+  // Translucent gradient border
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, var(--accent), transparent 38%, transparent 62%, var(--accent));
+    opacity: 0.45;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    transition: opacity 0.4s ease;
+  }
+  // Glow that follows the cursor
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(260px circle at var(--mx) var(--my), color-mix(in srgb, var(--accent) 32%, transparent), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
 
-//FORMATIONS & EXP SECTION
-.formationTitle{
-  @include mixin.md{
-    font-size: 4.3em;
-  }
-  @include mixin.sm{
-      font-size: 3.1em;
-  }
-  @include mixin.xs{
-      font-size: 1.9em;
-  }
-}
-
-.formationSection {
-  background-color: transparent;
-  min-height: 100vh;
-  padding: 100px 0;
-  h4 {
-    @include mixin.sm {
-      font-size: 1.1em;
-      font-weight: 550;
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 22px 60px -12px color-mix(in srgb, var(--accent) 55%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    &::before { opacity: 1; }
+    &::after { opacity: 1; }
+    .skillBadge {
+      transform: scale(1.08);
+      box-shadow: 0 0 34px color-mix(in srgb, var(--accent) 60%, transparent), inset 0 0 16px color-mix(in srgb, var(--accent) 16%, transparent);
     }
-    @include mixin.xs {
-      font-size: 0.8em;
-      font-weight: 5000;
-    }
+    // Same color-mix() syntax as the resting state, otherwise the transition interpolates through a wrong hue
+    .skillIcon { filter: drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 100%, transparent)); }
   }
-}
 
-.formationLogosLegend {
-  gap: 400px;
-  @include mixin.md {
-    gap: 300px
+  @for $i from 1 through 5 {
+    &:nth-child(#{$i}) { animation-delay: #{($i - 1) * 0.12}s; }
+  }
+
+  @include mixin.md-lt {
+    flex: 1 1 calc(33% - 20px);
+    max-width: none;
   }
   @include mixin.sm-lt {
-    gap: 100px;
+    flex: 1 1 calc(50% - 14px);
+    min-height: 220px;
   }
-  img {
-    width: 150px;
-    height: auto;
-    @include mixin.sm-lt {
-      width: 100px;
-    }
-  }
-}
-.timeline {
-  width: 55%;
-  display: grid;
-  grid-template-columns: 1fr 3px 1fr;
-  @include mixin.lg {
-    width: 75%;
-  }
-  @include mixin.md {
-    width: 80%;
-  }
-  @include mixin.sm-lt{
-    width: 90%;
+  @include mixin.xs {
+    flex: 1 1 100%;
+    min-height: 190px;
+    padding: 26px 16px;
+    gap: 20px;
   }
 }
 
-.timelineContent {
-  padding: 1.75rem;
-  margin: 1rem;
-  margin-bottom: 20px;
-  display: flex;
-  flex-direction: column;
-  text-align: center;
-  color: white;
-  transition: 0.4s ease;
-  overflow-wrap: break-word;
-  p {line-height: 1.1em;}
-}
-.timelineContentR{
-  box-shadow: var(--box-shadow-purple);
-  border: 1px solid var(--purple1);
-}
-.timelineContentL{
-  box-shadow: var(--box-shadow-orange);
-  border: 1px solid var(--orange1);
-}
-.timelineEmpty{
-  margin-left: 10px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;p{
-    margin: 0;
-  }
-}
-.timelineEmptyRight{
-  text-align: right;
-  margin-right: 5px;
-    p{
-      margin: 0px 15px;
-    }
-}
-.timelineComponent {
-  margin: 0px 10px 15px 10px;
-  @include mixin.sm-lt{
-    padding: 20px 10px;
-  }
-}
-
-.timelineDoubleComponent {
-  margin: 0px 10px -10px 10px;
-  padding-bottom: 0px;
-  border-bottom: none;
-  border-radius:  10px 10px 0px 0px;
-  box-shadow: var(--box-shadow-purple-no-bottom);
-  @include mixin.sm-lt{
-    padding: 20px 10px;
-  }
-}
-
-.timelineDoubleUpComponent {
-  margin: -70px 10px 15px 10px;
-  padding-top: 0px;
-  border-top: none;
-  border-radius: 0px 0px 10px 10px;
-  box-shadow: var(--box-shadow-purple-no-top);
-  z-index: 4;
-  @include mixin.sm-lt{
-    padding: 20px 10px;
-  }
-}
-
-
-.timelineMiddle {
+// Glass badge holding the icon
+.skillBadge {
   position: relative;
-  width: 3px;
-  height: 100%;
-  background-image: linear-gradient(45deg, #F27121, #E94057, #8A2387);
-}
-.maiMiddle {
-  opacity: 0;
-}
-.timelineCircle {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 15px;
-  height: 15px;
+  width: clamp(80px, 7vw, 104px);
+  height: clamp(80px, 7vw, 104px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 50%;
-  background-image: linear-gradient(45deg, #F27121, #E94057, #8A2387);
-  -webkit-transform: translateX(-50%);
-  transform: translateX(-50%);
+  // Opaque dark base so the card's glow behind it never tints the badge on hover
+  background:
+    radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--accent) 38%, transparent), color-mix(in srgb, var(--accent) 6%, transparent) 70%),
+    #0d0f1a;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 35%, transparent), inset 0 0 16px color-mix(in srgb, var(--accent) 16%, transparent);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+
+  // Pulsing ring
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    opacity: 0;
+    animation: ring 3.2s ease-out infinite;
+  }
 }
 
+.skillIcon {
+  width: 52%;
+  height: 52%;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 70%, transparent));
+  transition: filter 0.4s ease;
+}
+
+.skillLabel {
+  font-size: clamp(0.78rem, 1.15vw, 1.2rem);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 0 18px color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+@keyframes skillIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes ring {
+  0%   { transform: scale(0.92); opacity: 0.55; }
+  70%  { transform: scale(1.22); opacity: 0; }
+  100% { transform: scale(1.22); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill {
+    opacity: 1;
+    animation: none;
+    transition: none;
+  }
+  .skillBadge::after { animation: none; }
+}

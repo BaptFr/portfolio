@@ -1,10 +1,139 @@
+@use '../assets/Styles/mixins' as mixin;
+
+// Dark neon footer: translucent glass, one single neon color (change $neon to recolor everything)
+$neon: #2f8bff;
+
 .footerContainer {
-    background-color: #00000036;
-    .footerText {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: 40px;
+  padding: 26px 20px;
+  display: flex;
+  justify-content: center;
+  background: rgba(2, 1, 8, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  // Footer text is not selectable and keeps the default pointer
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
 
-    }
+  // Neon tube along the top edge
+  // Faint neon light behind the panel, so the glass has something to blur
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    left: 50%;
+    width: min(620px, 80%);
+    height: 90px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(ellipse at center, rgba($neon, 0.35), transparent 70%);
+    filter: blur(18px);
+    pointer-events: none;
+  }
 
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, $neon 20%, $neon 80%, transparent);
+    box-shadow: 0 0 16px rgba($neon, 0.7), 0 0 36px rgba($neon, 0.3);
+  }
 }
 
+// Glass panel with a neon outline
+.content {
+  position: relative;
+  padding: 12px 40px;
+  text-align: center;
+  // Frosted-glass effect: light translucent tint + blur of what is behind + bright top edge
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba($neon, 0.7);
+  border-radius: 14px;
+  backdrop-filter: blur(16px) saturate(170%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  box-shadow:
+    0 0 22px rgba($neon, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 0 18px rgba($neon, 0.1);
+  @include mixin.xs {
+    padding: 10px 22px;
+  }
+}
 
+.name {
+  position: relative;
+  margin: 0 0 4px;
+  font-size: clamp(1rem, 1.8vw, 1.4rem);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #fff;
+  // Neon glow in the single neon color
+  text-shadow:
+    0 0 8px rgba(255, 255, 255, 0.6),
+    0 0 20px rgba($neon, 0.9),
+    0 0 40px rgba($neon, 0.6);
+  animation: neonFlicker 6s linear infinite;
+  @include mixin.xs {
+    letter-spacing: 0.16em;
+  }
+}
 
+.rights {
+  margin: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  color: #fff;
+  opacity: 0.8;
+}
+
+// Glitch on hover: two offset copies of the name, clipped in moving slices
+.name:hover::before,
+.name:hover::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  text-shadow: none;
+}
+.name:hover::before {
+  color: $neon;
+  animation: glitchTop 0.6s steps(2, end) infinite;
+}
+.name:hover::after {
+  color: #cfe3ff;
+  animation: glitchBottom 0.6s steps(2, end) infinite;
+}
+@keyframes glitchTop {
+  0%   { transform: translate(0); clip-path: inset(0 0 60% 0); }
+  25%  { transform: translate(-3px, 1px); clip-path: inset(10% 0 40% 0); }
+  50%  { transform: translate(3px, -1px); clip-path: inset(0 0 70% 0); }
+  75%  { transform: translate(-2px, 0); clip-path: inset(20% 0 30% 0); }
+  100% { transform: translate(0); clip-path: inset(0 0 60% 0); }
+}
+@keyframes glitchBottom {
+  0%   { transform: translate(0); clip-path: inset(60% 0 0 0); }
+  25%  { transform: translate(3px, -1px); clip-path: inset(40% 0 20% 0); }
+  50%  { transform: translate(-3px, 1px); clip-path: inset(70% 0 0 0); }
+  75%  { transform: translate(2px, 0); clip-path: inset(50% 0 10% 0); }
+  100% { transform: translate(0); clip-path: inset(60% 0 0 0); }
+}
+
+// Subtle neon-sign flicker: mostly steady, with a brief stutter now and then
+@keyframes neonFlicker {
+  0%, 18%, 22%, 62%, 64%, 100% { opacity: 1; }
+  20%, 63% { opacity: 0.72; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .name { animation: none; }
+  .name:hover::before,
+  .name:hover::after { animation: none; }
+}
