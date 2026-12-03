@@ -10,7 +10,28 @@
 
 
 // ---------- Cards: translucent glass, reflections and blue glow (dominant color kept) ----------
+// Cards grow with their content (no fixed height) so the text can never overlap the illustration
+.skillsSection.skillsSection {
+  align-items: stretch; // cards of the same row share the same height
+}
+
 .skillsSection .skillCard {
+  height: auto;
+  min-height: 640px;
+  @include mixin.xs {
+    min-height: 0;
+  }
+  > div:first-child {
+    height: auto;
+    gap: 18px;
+    padding-top: 10px;
+  }
+  > div:last-child {
+    height: auto;
+    flex: 1;
+    justify-content: flex-start; // text starts right under the illustration, same spot in every card
+    padding: 28px 0 18px;
+  }
   --accent: 59, 131, 246; // original blue (rgb)
   --mx: 50%;
   --my: 30%;
