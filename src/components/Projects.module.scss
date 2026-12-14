@@ -10,31 +10,72 @@
   }
 }
 
-//CARD by project
+//CARD by project: dark glass, neon gradient border, cursor-following reflection
 .projectCard {
+  --accent: 142, 45, 226; // neon violet (rgb)
+  --accent-2: 0, 217, 255; // neon cyan (rgb)
+  --mx: 50%;
+  --my: 30%;
   position: relative;
+  isolation: isolate;
   width: 30%;
   height: 560px;
-  border-radius: 15px;
+  justify-content: flex-end;
+  border-radius: 22px;
   overflow: hidden;
-  border: var(--border-purple);
+  background: #07060d;
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.55),
+    0 0 36px -12px rgba(var(--accent), 0.55);
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  animation: cardIn 0.4s ease both;
+
+  // Gradient neon border (violet top-left, cyan bottom-right)
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(155deg, rgba(var(--accent), 0.95), transparent 35%, transparent 65%, rgba(var(--accent-2), 0.85));
+    opacity: 0.7;
+    pointer-events: none;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    transition: opacity 0.4s ease;
+  }
+  // Reflection that follows the cursor
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: radial-gradient(320px circle at var(--mx) var(--my), rgba(var(--accent), 0.28), transparent 70%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+
   &:hover {
-    transform: scale(1.03);
-    .cardTechsBanner{
-      background-color: #0c0322f5;
-      box-shadow: var(--box-shadow-purple-extend)
-    }
-    &:active {
-      transform: scale(0.95);
-      border: var(--border-purple);
-      .cardTechsBanner{
-        background-color: #100529;
-        box-shadow: none;
-      }
+    transform: translateY(-8px);
+    box-shadow:
+      0 28px 60px rgba(0, 0, 0, 0.6),
+      0 0 60px -6px rgba(var(--accent), 0.75);
+    &::before,
+    &::after { opacity: 1; }
+    .cardMedia { transform: scale(1.06); }
+    .moreBtn {
+      border-color: #c79bff;
+      box-shadow: 0 0 18px rgba(var(--accent), 0.7);
     }
   }
+  &:active {
+    transform: scale(0.97);
+  }
+
   @include mixin.lg {
     width: 35%;
     height: 480px;
@@ -51,110 +92,49 @@
     width: 75%;
     height: 350px;
   }
-  .cardClickHint {
+
+  // Screenshot layer (zooms on hover)
+  .cardMedia {
     position: absolute;
-    right: 10px;
-    bottom: 10px;
-    z-index: 2;
-    color: white;
-    .moreBtn {
-      padding: 5px 12px;
-      font-family: 'Outfit';
-      font-size: 0.9em;
-      font-weight: bold;
-      color: white;
-      background: linear-gradient(135deg, #5500ff5d, #8e2de2);
-      border: 1px solid #ffffff;
-      border-radius: 5px;
-      cursor: pointer;
-      transition: transform 0.5s ease, box-shadow 0.6s ease;
-      &:hover {
-        transform: scale(1.1);
-        background: linear-gradient(135deg, #5500ff, #8e2de2);
-        box-shadow: 0px 6px 15px rgba(142, 45, 226, 0.5);
-      }
-      &:active {
-        transform: scale(0.95);
-        box-shadow: none;
-      }
-    }
+    inset: 0;
+    z-index: 0;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center left;
+    transition: transform 0.6s ease;
   }
+  // Darkening + neon tint so the glass panel always stays readable
   .cardOverlay {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     z-index: 1;
-    background-color: rgba(124, 74, 241, 0.096);
+    background:
+      linear-gradient(to top, rgba(5, 3, 14, 0.96) 0%, rgba(5, 3, 14, 0.55) 45%, transparent 75%),
+      linear-gradient(135deg, rgba(var(--accent), 0.16), transparent 50%);
   }
 
-  //TECHS
+  //TECHS: glass panel anchored at the bottom
   .cardTechsBanner {
     position: relative;
-    width: 78%;
-    align-content: flex-start;
-    border-top: none;
-    border-radius:0px 0px 10px 10px;
-    border-width: 5px 10px 15px 20px;
-    border-top: none;
-    background-color: #100529ea;
-    box-shadow: var(--box-shadow-purple);
-    @include mixin.lg-lt {
-
-      width: 85%;
-
-    }
-    @include mixin.md-lt {
-    }
-    @include mixin.sm {
-      width: 67%;
-    }
-    @include mixin.xs{
-      width: 75%;
+    z-index: 2;
+    width: 100%;
+    gap: 14px;
+    padding: 18px 20px 20px;
+    align-items: flex-start;
+    background: linear-gradient(180deg, rgba(20, 14, 44, 0.35), rgba(10, 6, 24, 0.75));
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    @include mixin.sm-lt {
+      gap: 10px;
+      padding: 12px 14px 14px;
     }
 
-    .techBannerLogosContainer{
-      width: 90px;
-      margin: 0;
-    }
-    > div {
-      align-items: center;
-      text-align: center;
-    }
-    img{
-      padding: 5px;
-      width: 50px;
-      height: 50px;
-      background-color: #0b0b22;
-      border-radius: 10px;
-      @include mixin.sm {
-        padding: 3px;
-        width: 30px;
-        height: 30px;
-      }
-    }
-    @include mixin.xl {
-      > div {
-        width: calc(25% - 16px); // max 4 logos par ligne
-      }
-    }
-    @include mixin.sm {
-      gap: 8px;
-      > div {
-        width: 45px;
-      }
-    }
-    p{
-      height: 15px;
-      margin-top: 5px;
-      font-size: 0.4em;
-    }
     h3 {
       margin: 0;
       font-size: 1.4em;
       color: white;
-      text-shadow: 2px 2px 5px #000000;
+      text-shadow: 0 0 14px rgba(var(--accent), 0.7);
       @include mixin.sm {
         font-size: 1.1em;
       }
@@ -162,55 +142,78 @@
         font-size: 1em;
       }
     }
+
+    .techList {
+      justify-content: center;
+      width: 100%;
+      gap: 8px;
+    }
+    .techBannerLogosContainer {
+      width: 62px;
+      margin: 0;
+      align-items: center;
+      text-align: center;
+      @include mixin.sm {
+        width: 45px;
+      }
+    }
+    img {
+      padding: 5px;
+      width: 44px;
+      height: 44px;
+      background-color: rgba(11, 11, 34, 0.8);
+      border: 1px solid rgba(var(--accent), 0.35);
+      border-radius: 10px;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      @include mixin.sm {
+        padding: 3px;
+        width: 30px;
+        height: 30px;
+      }
+    }
+    .techBannerLogosContainer:hover img {
+      border-color: rgba(var(--accent-2), 0.9);
+      box-shadow: 0 0 12px rgba(var(--accent-2), 0.5);
+    }
+    p {
+      width: 100%;
+      margin-top: 5px;
+      font-size: 0.45em;
+      line-height: 1.2;
+    }
+  }
+
+  .moreBtn {
+    align-self: flex-end;
+    padding: 6px 16px;
+    font-family: 'Outfit';
+    font-size: 0.9em;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(135deg, rgba(var(--accent), 0.35), rgba(var(--accent), 0.7));
+    border: 1px solid rgba(var(--accent), 0.9);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    &:hover {
+      transform: scale(1.08);
+    }
+    &:active {
+      transform: scale(0.95);
+      box-shadow: none;
+    }
   }
 }
 
-//Modal after clickEvent
-.modal {
-  margin: 0;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.897);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 1000;
-  overflow: hidden;
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
 
-  .modalContent {
-    width: 100%;
-    max-width: 800px;
-    margin: auto;
-    padding: 20px;
-    background-image: url('assets/images/background-projectsmodal.webp');
-    background-size: cover;
-    background-position: bottom ;
-    background-position: fixed;
-    a {
-      display: block;
-      margin:0;
-      font-weight: 450;
-      &:hover {
-        font-weight: bold;
-      }
-      @include mixin.sm-lt {
-        font-size: 0.8em;
-      }
-    }
-    p{
-      mixin.sm-lt {
-        font-size: 0.7em;
-      }
-    }
-    .modalTextPurpose{
-      font-weight: 500;
-    }
-    @include mixin.md-lt {
-      width: 80%;
-      padding: 15px;
-    }
+@media (prefers-reduced-motion: reduce) {
+  .projectCard {
+    animation: none;
   }
+  .projectCard,
+  .projectCard .cardMedia { transition: none; }
 }

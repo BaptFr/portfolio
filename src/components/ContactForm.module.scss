@@ -77,3 +77,12 @@ form button {
 
 
 
+
+// Anti-spam honeypot field: out of the screen, not display:none (bots detect that)
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

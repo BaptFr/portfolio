@@ -1,12 +1,21 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import styles from './ContactForm.module.scss';
 import emailjs from '@emailjs/browser';
 
+// Anti-spam: a human needs more than this delay (ms) to fill the form
+const MIN_FILL_TIME = 3000;
+
 const ContactForm = () => {
+  const openedAt = useRef(0);
+  useEffect(() => {
+    openedAt.current = Date.now();
+  }, []);
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     message: '',
+    website: '', // honeypot: hidden field, only bots fill it
   });
 
   const [errors, setErrors] = useState({
@@ -33,6 +42,7 @@ const ContactForm = () => {
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
+    if (status) setStatus('');
 
     // Validation immédiate lors de la saisie
     if (name === 'name') {
@@ -64,33 +74,47 @@ const ContactForm = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    // Vérifier que tous les champs sont valides avant d'envoyer
-    if (!formData.name || !formData.email || !formData.message || errors.name || errors.email || errors.message) {
+    // Honeypot filled or form submitted too fast = bot: pretend success, send nothing
+    if (formData.website || Date.now() - openedAt.current < MIN_FILL_TIME) {
+      if (formData.website) {
+        setFormData({ name: '', email: '', message: '', website: '' });
+        setStatus('Votre message a été envoyé avec succès !');
+      } else {
+        setStatus("Veuillez patienter quelques secondes avant d'envoyer le formulaire.");
+      }
+      return;
+    }
+
+    // Values are trimmed and everything is re-validated on submit (not only while typing)
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const message = formData.message.trim();
+
+    if (!name || !email || !message || !validateName(name) || !validateEmail(email) || message.length > 500) {
       setStatus('Veuillez corriger les erreurs avant de soumettre.');
       return;
     }
 
+    setStatus('');
     setSending(true);
     emailjs.send(
       import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
       import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
       {
-        from_name: formData.name,
-        email: formData.email,
-        message: formData.message
+        from_name: name,
+        email,
+        message
       },
       import.meta.env.VITE_APP_EMAILJS_USER_ID
     )
-    .then((response) => {
-      console.log('Form send SUCCESS!', response.status, response.text);
-      setFormData({ name: '', email: '', message: '' });
+    .then(() => {
+      setFormData({ name: '', email: '', message: '', website: '' });
       setStatus('Votre message a été envoyé avec succès !');
       setSending(false);
       setShowModal(true);
     })
-    .catch((err) => {
-      console.log('FAILED...', err);
-      setStatus('Une erreur s\'est produite, veuillez réessayer.');
+    .catch(() => {
+      setStatus("Une erreur s'est produite, veuillez réessayer.");
       setSending(false);
     });
   };
@@ -104,6 +128,19 @@ const ContactForm = () => {
         </p>
       }
       <form className= 'd-flex flex-column all-center 'onSubmit={handleSubmit}>
+        {/* Honeypot: invisible for humans, bots fill it */}
+        <div className={styles.honeypot} aria-hidden="true">
+          <label htmlFor="website">Ne pas remplir</label>
+          <input
+            type="text"
+            id="website"
+            name="website"
+            value={formData.website}
+            onChange={handleChange}
+            tabIndex={-1}
+            autoComplete="off"
+          />
+        </div>
         <div className={styles.linesContainer}>
           <label htmlFor="name">Votre nom</label>
           <input
@@ -128,6 +165,7 @@ const ContactForm = () => {
             name="email"
             value={formData.email}
             onChange={handleChange}
+            maxLength={100}
             required
             style={{
               borderColor: errors.email ? 'red' : '',
