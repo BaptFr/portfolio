@@ -19,20 +19,24 @@ function ContactPage () {
             <section className={`${styles.contactPageContainer}  section d-flex flex-column  wrap br-10`}>
                 <div className= {`${styles.contactContainer}  d-flex flex-row all-center text-center gap-50  wrap`}>
                     <div className={`${styles.articleContainer} d-flex flex-column p-40 `}>
-                        <div className='d-flex fex-row justify-content-sa '>
+                        <div className={`${styles.socialLinks} d-flex flex-row all-center`}>
                             <a
+                                className={styles.socialLink}
                                 href='https://www.linkedin.com/in/baptiste-salazar'
                                 target='_blank'
                                 rel='noopener noreferrer'
+                                aria-label='LinkedIn'
                                 >
-                                <img  src={LinkedinLogo} alt='linkedin-link m-auto relative' className='image-btn-link' />
+                                <img src={LinkedinLogo} alt='' className={styles.socialIcon} />
                             </a>
                             <a
+                                className={styles.socialLink}
                                 href='https://github.com/BaptFr'
                                 target='_blank'
                                 rel='noopener noreferrer'
+                                aria-label='GitHub'
                                 >
-                                <img  src={GithubLogo} alt='github-link m-auto relative' className='image-btn-link' />
+                                <img src={GithubLogo} alt='' className={styles.socialIcon} />
                             </a>
                         </div>
                         <article className='text-align-center'>

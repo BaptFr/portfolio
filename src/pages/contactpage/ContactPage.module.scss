@@ -9,31 +9,65 @@
   }
 }
 .contactPageContainer {
+    --accent: 59, 131, 246; // neon blue (rgb), same family as the page title
+    --robot-image: url(/assets/images/background-contactpage.webp);
+    --robot-size: contain;
+    --robot-pos: left bottom;
+    position: relative;
+    isolation: isolate;
     width: 80%;
     padding: 0;
     margin: auto;
     background-color: var(--secondary);
     border: 1px solid var(--blue1);
     box-shadow: var(--box-shadow-blue);
-    background-image: url(/assets/images/background-contactpage.webp);
-    background-position: left bottom;
-    background-size: contain;
-    background-repeat: no-repeat;
     @include mixin.lg-lt{
-        background-size: 125%;
+        --robot-size: 125%;
     }
     @include mixin.md-lt{
-        background-size: 175%;
+        --robot-size: 175%;
     }
     @include mixin.xs{
+        --robot-size: 100%;
         gap:0;
         padding-top: 50px;
-        background-position: left bottom  ;
-        background-size: 100%;
+    }
+
+    // The robot is drawn by two layers sharing the same image/size/position:
+    // ::before = the robot with a pulsing neon glow, ::after = a light band scanning over its silhouette only (mask)
+    &::before,
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+    }
+    &::before {
+        background: var(--robot-image) var(--robot-pos) / var(--robot-size) no-repeat;
+        animation: robotGlow 5s ease-in-out infinite;
+    }
+    &::after {
+        -webkit-mask: var(--robot-image) var(--robot-pos) / var(--robot-size) no-repeat;
+        mask: var(--robot-image) var(--robot-pos) / var(--robot-size) no-repeat;
+        background: linear-gradient(105deg, transparent 38%, rgba(var(--accent), 0.75) 50%, transparent 62%) 160% 0 / 250% 100% no-repeat;
+        mix-blend-mode: multiply;
+        animation: robotScan 7s ease-in-out infinite;
     }
 }
 
+@keyframes robotGlow {
+    0%, 100% { filter: drop-shadow(0 0 6px rgba(var(--accent), 0.25)); }
+    50% { filter: drop-shadow(0 0 22px rgba(var(--accent), 0.75)); }
+}
+@keyframes robotScan {
+    0%, 30% { background-position: 160% 0; }
+    80%, 100% { background-position: -60% 0; }
+}
+
 .contactContainer {
+    position: relative;
+    z-index: 1; // above the robot layers
     padding-left:25%;
     @include mixin.lg-lt {
         align-items: flex-start;
@@ -74,4 +108,86 @@
     }
 }
 
+// LinkedIn / GitHub: glass tiles with neon gradient border, lift + glow + light sweep on hover
+.socialLinks {
+    gap: 22px;
+}
+.socialLink {
+    --accent: 59, 131, 246;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 84px;
+    height: 84px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: linear-gradient(180deg, rgba(22, 27, 46, 0.7), rgba(10, 12, 24, 0.85));
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.5),
+        0 0 26px -8px rgba(var(--accent), 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    @include mixin.xs {
+        width: 70px;
+        height: 70px;
+    }
 
+    // Gradient neon border
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        padding: 1px;
+        border-radius: inherit;
+        background: linear-gradient(155deg, rgba(150, 195, 255, 0.95), transparent 35%, transparent 65%, rgba(var(--accent), 0.8));
+        pointer-events: none;
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    }
+    // Light sweep
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.35) 50%, transparent 65%) -120% 0 / 250% 100% no-repeat;
+        transition: background-position 0.7s ease;
+        pointer-events: none;
+    }
+
+    &:hover,
+    &:focus-visible {
+        transform: translateY(-6px) scale(1.06);
+        box-shadow:
+            0 16px 34px rgba(0, 0, 0, 0.55),
+            0 0 38px -2px rgba(var(--accent), 0.85),
+            inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        &::after { background-position: 120% 0; }
+        .socialIcon { filter: drop-shadow(0 0 10px rgba(var(--accent), 1)); }
+    }
+    &:active {
+        transform: scale(0.94);
+    }
+}
+.socialIcon {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    transition: filter 0.35s ease;
+    @include mixin.xs {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contactPageContainer::before,
+    .contactPageContainer::after { animation: none; }
+    .socialLink,
+    .socialLink::after,
+    .socialIcon { transition: none; }
+}
