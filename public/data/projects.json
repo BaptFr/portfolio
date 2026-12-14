@@ -49,6 +49,7 @@
         "title": "SentinelPi IoT  ",
         "tags": ["IoT", "Back-End", "Full-Stack"],
         "image": "assets/images/projects/sentinelpi.webp",
+        "mobileImagePosition": "55% -120px",
         "tech": [
             {
                 "url": "assets/logos/raspberry-logo.webp",

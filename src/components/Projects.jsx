@@ -38,14 +38,14 @@ const Projects = () => {
   return (
     <>
     <div className={`${styles.allProjectsContainer} d-flex flex-row all-center wrap p-20 gap-50`}>
-      {projectsData.map(({ id, title, image, tech }) => (
+      {projectsData.map(({ id, title, image, mobileImagePosition, tech }) => (
         <div
           key={id}
           className={`${styles.projectCard} big-card-container`}
           onClick={() => setSelectedCard(id)} // Carte selectionnée
           onMouseMove={trackPointer}
         >
-          <div className={styles.cardMedia} style={{ backgroundImage: `url(${image})` }}></div>
+          <div className={styles.cardMedia} style={{ backgroundImage: `url(${image})`, '--mobile-position': mobileImagePosition }}></div>
           <div className={styles.cardOverlay}></div>
           <div className={`${styles.cardTechsBanner} d-flex flex-column`}>
             <h3 className={styles.cardTitle}>{title}</h3>

@@ -84,11 +84,20 @@
       font-size: 1.2em;
   }
   @include mixin.xs{
-      font-size: 1em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 18px;
+      font-size: 0.85em;
+      line-height: 1;
   }
   i{
     padding: 0px 0px 5px 10px;
     font-size: 0.9em;
+    @include mixin.xs{
+      padding: 0;
+    }
   }
 }
 
