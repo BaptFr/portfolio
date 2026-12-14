@@ -2,6 +2,7 @@
         {
         "id":"1",
         "title": "Expensely",
+        "tags": ["Front-End", "IA"],
         "image": "assets/images/projects/expensely-site.webp",
         "tech": [
             {
@@ -46,6 +47,7 @@
     {
         "id":"2",
         "title": "SentinelPi IoT  ",
+        "tags": ["IoT", "Back-End", "Full-Stack"],
         "image": "assets/images/projects/sentinelpi.webp",
         "tech": [
             {
@@ -90,6 +92,7 @@
     {
         "id":"3",
         "title": "Blackjack Python",
+        "tags": ["Full-Stack"],
         "image": "assets/images/projects/blackjack-site.webp",
         "tech": [
             {
@@ -114,6 +117,7 @@
     {
         "id":"4",
         "title": "In Memoriam",
+        "tags": ["Front-End"],
         "image": "assets/images/projects/their-memory.webp",
         "tech": [
             {
@@ -154,6 +158,7 @@
     {
         "id":"5",
         "title": "Mon vieux grimoire",
+        "tags": ["Back-End"],
         "image": "assets/images/projects/mvg-site.webp",
         "tech": [
             {
@@ -175,6 +180,10 @@
             {
                 "url": "assets/logos/mongo-logo.webp",
                 "techname": "Mongo DB"
+            },
+            {
+                "url": "assets/logos/render-logo.webp",
+                "techname": "Cloud Render"
             }
         ],
         "imagemodal": "assets/images/intro-image.webp",
@@ -186,7 +195,7 @@
               "type": "Voir le code Back-End : Repo. GitHub"
             },
             {
-                "url": "https://mon-vieux-grimoire-xggk.onrender.com",
+                "url": "https://bapt-monvieugrimoire.onrender.com",
                 "type": "VOIR LE SITE"
             }
         ]
@@ -194,6 +203,7 @@
     {
         "id":"6",
         "title": "KASA",
+        "tags": ["Front-End"],
         "image": "assets/images/projects/kasa-site-l.webp",
         "tech": [
             {
@@ -230,6 +240,7 @@
     {
         "id":"7",
         "title": "Portfolio Sophie Bluel",
+        "tags": ["Front-End"],
         "image": "assets/images/projects/sophiebluel-site.webp",
         "tech": [
             {
@@ -245,6 +256,10 @@
                 "techname": "API REST"
             },
             {
+                "url": "assets/logos/render-logo.webp",
+                "techname": "Cloud Render"
+            },
+            {
                 "url": "assets/logos/figma-logo.webp",
                 "techname": "Figma"
             }
@@ -258,7 +273,7 @@
               "type": "Voir le code Back-End: Repo. GitHub"
             },
             {
-                "url": "https://sophie-bluel-portfolio.onrender.com/",
+                "url": "https://sophiebluel-portfolio.onrender.com",
                 "type": "VOIR LE SITE"
             }
         ]
@@ -266,6 +281,7 @@
     {
         "id":"8",
         "title": "Photographe Nina Carducci",
+        "tags": ["SEO & Debug"],
         "image": "assets/images/projects/nina-site.webp",
         "tech": [
             {
@@ -302,6 +318,7 @@
     {
         "id":"9",
         "title": "Repository GitHub",
+        "tags": [],
         "image": "assets/images/repository-image.webp",
         "tech": [
             {
