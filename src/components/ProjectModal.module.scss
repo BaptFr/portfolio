@@ -14,6 +14,9 @@
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   animation: fadeIn 0.25s ease;
+  @include mixin.xs {
+    padding: 12px;
+  }
 }
 
 .modalContent {
@@ -53,6 +56,15 @@
   @include mixin.sm-lt {
     padding: 28px 20px 22px;
   }
+  // Phones: the frame stays put and only the body scrolls, so nothing slides past the border
+  @include mixin.xs {
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+    max-height: 90dvh; // follows the mobile browser toolbars
+    overflow: hidden;
+    padding: 20px 14px 16px;
+  }
 }
 
 .closeBtn {
@@ -79,12 +91,18 @@
   margin-bottom: 22px;
   padding: 0 40px;
   text-align: center;
+  @include mixin.xs {
+    margin-bottom: 14px;
+  }
   h3 {
     width: 100%; // the global h3 is 90% wide, which shifted the title off-centre
     margin: 10px 0 0;
     font-size: 2em;
     @include mixin.sm-lt {
       font-size: 1.5em;
+    }
+    @include mixin.xs {
+      font-size: 1.25em;
     }
   }
 }
@@ -108,6 +126,11 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
+  @include mixin.xs {
+    min-height: 0;
+    overflow-y: auto;
+    gap: 16px;
+  }
   section {
     text-align: center;
     // Short neon bar under each section title
@@ -138,6 +161,10 @@
     @include mixin.sm-lt {
       font-size: 0.9em;
     }
+    @include mixin.xs {
+      font-size: 0.8em;
+      line-height: 1.5;
+    }
   }
 }
 
@@ -147,6 +174,9 @@
   margin: 0;
   padding: 0;
   list-style: none;
+  @include mixin.xs {
+    gap: 6px;
+  }
   li {
     display: flex;
     align-items: center;
@@ -157,11 +187,21 @@
     background: rgba(11, 11, 34, 0.8);
     border: 1px solid rgba(var(--accent), 0.35);
     border-radius: 10px;
+    @include mixin.xs {
+      gap: 5px;
+      padding: 3px 8px 3px 4px;
+      font-size: 0.7em;
+      border-radius: 8px;
+    }
   }
   img {
     width: 24px;
     height: 24px;
     object-fit: contain;
+    @include mixin.xs {
+      width: 18px;
+      height: 18px;
+    }
   }
 }
 
@@ -169,6 +209,10 @@
   justify-content: center;
   gap: 12px;
   margin-top: 26px;
+  @include mixin.xs {
+    gap: 8px;
+    margin-top: 14px;
+  }
   a {
     display: inline-flex;
     align-items: center;
@@ -191,6 +235,10 @@
     }
     @include mixin.sm-lt {
       font-size: 0.8em;
+    }
+    @include mixin.xs {
+      padding: 6px 12px;
+      font-size: 0.7em;
     }
   }
   .primaryLink {

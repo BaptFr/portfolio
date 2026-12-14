@@ -20,7 +20,7 @@ function LandingPage () {
                     <h1 className={`${styles.landingTitle}  relative z-index1 gradient-title-purple-center mt-40 mb-10`}> Portfolio</h1>
                 </div>
                 <div className= ' d-flex flex-column all-center'>
-                <h2 className={`${styles.landingSubtitle} text-shadow-outline `}>Retrouvez ici mon parcours, compétences et mes différents projets</h2>
+                <h2 className={`${styles.landingSubtitle} text-shadow-outline `}>Découvrez mes compétences et leur mise en oeuvre à travers une sélection de projets.</h2>
                     <NavLink to='presentation' end className={`${styles.buttonLink} `}>
                             PAR ICI <i className='fa-solid fa-circle-chevron-right'></i>
                     </NavLink>
