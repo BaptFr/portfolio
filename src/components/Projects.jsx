@@ -1,10 +1,19 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import styles from './Projects.module.scss';
+import ProjectModal from './ProjectModal';
+
+// The card's neon reflection follows the cursor
+const trackPointer = (e) => {
+  const r = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
+  e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
+};
 
 const Projects = () => {
   const [projectsData, setProjectsData] = useState(null);
   const [error, setError] = useState(null);
   const [selectedCard, setSelectedCard] = useState(null);
+  const closeModal = useCallback(() => setSelectedCard(null), []);
 
   useEffect(() => {
 
@@ -27,68 +36,41 @@ const Projects = () => {
   }
 
   return (
+    <>
     <div className={`${styles.allProjectsContainer} d-flex flex-row all-center wrap p-20 gap-50`}>
       {projectsData.map(({ id, title, image, tech }) => (
         <div
           key={id}
-          className={`${styles.projectCard} big-card-container purple-model`}
-          style={{
-            backgroundImage: `url(${image})`,
-            backgroundSize: "cover",
-            backgroundRepeat: "no-repeat",
-            backgroundPosition: 'center left',
-          }}
+          className={`${styles.projectCard} big-card-container`}
           onClick={() => setSelectedCard(id)} // Carte selectionnée
+          onMouseMove={trackPointer}
         >
-          <div className={`${styles.cardOverlay}`}>
-          </div>
-          <div className={`${styles.cardTechsBanner} d-flex flex-row all-center p-10 gap-20 wrap`}>
-            <h3 className={`${styles.cardTitle} d-flex flex-column `}>{title}</h3>
-            {tech && tech.map((tech, index)=> (
-              <div key= {index} className={`${styles.techBannerLogosContainer}d d-flex flex-column`}>
-                <img  src={tech.url} alt='tech-logo'></img>
-                <p>{tech.techname}</p>
-              </div>
-            ))}
-          </div>
-          <div className={styles.cardClickHint}>
+          <div className={styles.cardMedia} style={{ backgroundImage: `url(${image})` }}></div>
+          <div className={styles.cardOverlay}></div>
+          <div className={`${styles.cardTechsBanner} d-flex flex-column`}>
+            <h3 className={styles.cardTitle}>{title}</h3>
+            <div className={`${styles.techList} d-flex flex-row wrap`}>
+              {tech && tech.map((tech, index)=> (
+                <div key= {index} className={`${styles.techBannerLogosContainer} d-flex flex-column`}>
+                  <img  src={tech.url} alt={tech.techname}></img>
+                  <p>{tech.techname}</p>
+                </div>
+              ))}
+            </div>
             <button className={styles.moreBtn} type="button">En savoir plus</button>
           </div>
         </div>
       ))}
 
-      {/* overlay*/}
-      {selectedCard !== null && (
-        <div className={styles.modal} onClick={() => setSelectedCard(null)}>
-          <div className={`${styles.modalContent} purple-model-modal`}>
-            {projectsData
-              .filter((project) => project.id === selectedCard)
-              .map(({ title, links, purpose, techdescription }) => (
-                <div key={selectedCard}
-                  style={{
-                  }}
-                >
-                  <h3 className='rb gradient-title-purple'>{title}</h3>
-                  <p className={styles.modalTextPurpose}>{purpose}</p>
-                  <p> {techdescription}</p>
-                  {links.map((link, index) => (
-                    <a
-                      key={index}
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {link.type}
-                    </a>
-                  ))}
-                </div>
-              ))}
-          </div>
-        </div>
-      )}
     </div>
+    {selectedCard !== null && (
+      <ProjectModal
+        project={projectsData.find((project) => project.id === selectedCard)}
+        onClose={closeModal}
+      />
+    )}
+    </>
   );
 };
 
 export default Projects;
-
