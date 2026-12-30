@@ -31,8 +31,8 @@
             }
         ],
         "imagemodal": "assets/images/intro-image.webp",
-        "purpose": "Application de suivi de dépenses (tableau de bord, CRUD, filtres, graphiques, exports multi-formats), 100 % locale et en français/euros, conçue comme terrain d'expérimentation pour piloter efficacement un agent de code IA autonome sur un vrai produit.",
-        "techdescription": "Ce projet avait pour but d'explorer les façons de diriger efficacement un agent de code IA autonome sur un vrai produit, bien au-delà de simplement 'demander du code '. Chaque fonctionnalité teste et valide une méthodologie différente",
+        "purpose": "Explorer et expérimenter différentes approches de l'ingénierie logicielle avec des agents IA autonomes, afin d'identifier comment les piloter, les coordonner et exploiter efficacement leurs capacités au-delà de la simple génération de code avec la mise en place de méthodologies, de documentation et de patterns.",
+        "techdescription": "Expensely est une application de gestion des dépenses développée avec Next.js et Claude Code. C'est pour l'instant uen application entièrement côté client, elle utilise le localStorage pour stocker les données, sans backend ni base de données, sa construction a surtout servie de terrain d'expérimentation à différentes pratiques : conception assistée par l'IA, développement parallèle multi-agent, comparaison d'implémentations, validation visuelle et standardisation des workflows. ",
         "links": [
             {
               "url": "https://github.com/BaptFr/expense-tracker-ai",
@@ -107,7 +107,7 @@
         ],
         "imagemodal": "assets/images/intro-image.webp",
         "purpose": "Jeu de Blackjack développé en Python permettant de rejouer les parties de casino avec un système de mises virtuelles, basé sur les règles du Blackjack Français.",
-        "techdescription": "Développé avec Python et Pygame en programmation orientée objet, en gérant, les cartes, le joueur et le croupier via des classes. Le projet intègre la logique du Blackjack, la gestion des mises et une interface graphique interactive.",
+        "techdescription": "Développé avec Python et Pygame en programmation orientée objet, en gérant, les cartes, le joueur et le croupier via des classes. Le projet intègre la logique du Blackjack avec les rêgles françaises, la gestion des mises et une interface graphique interactive.",
         "links": [
             {
               "url": "https://github.com/BaptFr/black-jack-python",
