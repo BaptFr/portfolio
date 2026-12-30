@@ -11,7 +11,7 @@ function Footer () {
         <footer className={styles.footerContainer}>
             <div className={styles.content}>
                 <p className={styles.name} data-text='Baptiste Salazar'>Baptiste Salazar</p>
-                <p className={styles.rights}>Tous droits réservés · © 2026</p>
+                <p className={styles.rights}>Tous droits réservés · © 2027</p>
             </div>
         </footer>
     )
