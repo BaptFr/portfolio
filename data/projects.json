@@ -229,7 +229,7 @@
         "techdescription": "J’ai développé l'ensemble de l'application pour le front-end, avec React pour obtenir une Single Page Application Initialisée avec CRA, respectant les maquettes Figma fournies, garantissant un rendu fidèle et responsive. Tout le style a été développé en Sass mais aussi des animations CSS pour améliorer l'expérience utilisateur lors de la consultation des descriptions de logement.",
         "links": [
             {
-              "url": "https://github.com/BaptFr/OCR-Projet-6.git",
+              "url": "https://github.com/BaptFr/react-kasa",
               "type": "Voir le code: Repo. GitHub"
             },
             {
